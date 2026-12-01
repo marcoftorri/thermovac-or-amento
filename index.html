@@ -1,0 +1,573 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Orçamento Thermovac</title><meta name="theme-color" content="#365BB2"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Thermovac"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&display=swap">
+<style>
+/* Layout: uma coluna estreita de ferramenta de campo, cartões por etapa, barra fixa com total e caminhão */
+:root{
+  --bg:#EEF2F7; --surface:#FFFFFF; --sunken:#F5F7FA; --ink:#13213A; --muted:#5A6A80; --line:#D8E0EA;
+  --accent:#3159B0; --brand:#365BB2; --accent-ink:#FFFFFF; --accent-soft:#DCE6FB; --tampa:#7FA6F0; --copo:#0E8C8C;
+  --ok:#1C7A4A; --ok-soft:#DDF1E6; --warn:#A8530B; --warn-soft:#FBEBD9; --bad:#B42318; --bad-soft:#FBE0DD;
+  --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif; --body:"Barlow",Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0D1420; --surface:#152032; --sunken:#111A29; --ink:#E5ECF5; --muted:#93A4BA; --line:#26354A;
+  --accent:#6F9BFF; --brand:#8FAEF0; --accent-ink:#0D1420; --accent-soft:#1D2D4D; --tampa:#3E5F9E; --copo:#3CC2C2;
+  --ok:#5FD39A; --ok-soft:#163626; --warn:#F2A65A; --warn-soft:#3A2814; --bad:#FF8A7D; --bad-soft:#3E1C19; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0D1420; --surface:#152032; --sunken:#111A29; --ink:#E5ECF5; --muted:#93A4BA; --line:#26354A;
+  --accent:#6F9BFF; --brand:#8FAEF0; --accent-ink:#0D1420; --accent-soft:#1D2D4D; --tampa:#3E5F9E; --copo:#3CC2C2;
+  --ok:#5FD39A; --ok-soft:#163626; --warn:#F2A65A; --warn-soft:#3A2814; --bad:#FF8A7D; --bad-soft:#3E1C19; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.4;padding:0 16px 120px}
+.wrap{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:14px;padding-block:16px}
+header{display:flex;flex-direction:column;gap:10px;padding-bottom:4px}
+.logo{display:block;width:100%;max-width:280px;height:auto;color:var(--brand)}
+.hd{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:10px}
+h1{font-family:var(--display);font-weight:700;font-size:30px;letter-spacing:.02em;margin:0;text-transform:uppercase}
+.sub{color:var(--muted);font-size:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:14px}
+h2{font-family:var(--display);font-weight:600;font-size:20px;letter-spacing:.04em;text-transform:uppercase;margin:0;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.lbl{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:flex;gap:6px;align-items:center}
+.lbl b{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-size:11px}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--sunken);color:var(--ink);border-radius:999px;padding:7px 13px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.chip:disabled{opacity:.35;cursor:not-allowed}
+.chip:focus-visible,button:focus-visible,input:focus-visible,.prod:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.prods{display:flex;flex-direction:column;gap:6px}
+.prod{display:flex;justify-content:space-between;gap:10px;align-items:center;text-align:left;font:inherit;border:1px solid var(--line);background:var(--sunken);color:var(--ink);border-radius:8px;padding:10px 12px;cursor:pointer}
+.prod[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.prod .code{font-family:var(--display);font-weight:600;font-size:15px;color:var(--muted)}
+.prod .name{font-weight:500;min-width:0}
+.prod .price{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.empty{color:var(--muted);font-size:14px;padding:8px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:380px){.grid2{grid-template-columns:1fr}}
+input[type=text],input[type=number],input[type=date]{font:inherit;font-size:16px;width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:var(--sunken);color:var(--ink);min-width:0}
+.qty{display:flex;gap:6px;align-items:stretch}
+.qty input{text-align:center;font-family:var(--display);font-size:22px;font-weight:600}
+.btn{font:inherit;font-weight:600;border-radius:8px;padding:10px 14px;cursor:pointer;border:1px solid var(--line);background:var(--sunken);color:var(--ink)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.small{padding:6px 10px;font-size:14px}
+.btn.ghost{background:transparent}
+.btn.danger{color:var(--bad);border-color:var(--bad)}
+.preview{background:var(--sunken);border-radius:8px;padding:10px 12px;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.preview strong{color:var(--ink)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.items{display:flex;flex-direction:column;gap:10px}
+.item{border:1px solid var(--line);border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:6px;border-left-width:4px}
+.item.pote{border-left-color:var(--accent)} .item.tampa{border-left-color:var(--tampa)}
+.item .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.item .t{font-weight:600;min-width:0}
+.item .v{font-family:var(--display);font-weight:600;font-size:20px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.meta{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.pill{display:inline-block;font-size:12px;font-weight:600;border-radius:999px;padding:2px 8px;letter-spacing:.02em}
+.pill.ok{background:var(--ok-soft);color:var(--ok)} .pill.warn{background:var(--warn-soft);color:var(--warn)} .pill.bad{background:var(--bad-soft);color:var(--bad)}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:1px 6px}
+dl{display:grid;grid-template-columns:1fr auto;gap:6px 12px;margin:0;font-variant-numeric:tabular-nums}
+dt{color:var(--muted)} dd{margin:0;text-align:right;font-weight:500}
+dt.total,dd.total{color:var(--ink);font-family:var(--display);font-size:22px;font-weight:700;padding-top:6px;border-top:1px solid var(--line)}
+.alerts{display:flex;flex-direction:column;gap:6px}
+.alert{font-size:14px;border-radius:6px;padding:8px 10px;background:var(--warn-soft);color:var(--warn)}
+.truck{display:grid;grid-template-columns:repeat(22,1fr);gap:2px}
+.truck i{height:14px;border-radius:2px;background:var(--line)}
+.truck i.p{background:var(--accent)} .truck i.t{background:var(--tampa)} .truck i.x{background:var(--bad)}
+.legend{display:flex;gap:12px;font-size:12px;color:var(--muted);flex-wrap:wrap}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px;background:var(--c)}
+textarea{font:inherit;font-size:14px;width:100%;min-height:200px;border:1px solid var(--line);border-radius:8px;background:var(--sunken);color:var(--ink);padding:10px;resize:vertical}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));z-index:5}
+.bar .in{max-width:560px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.bar .tot{font-family:var(--display);font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+.bar .s{font-size:12px;color:var(--muted)}
+details summary{cursor:pointer;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary h2::after{content:"+";font-size:22px;color:var(--muted)}
+details[open] summary h2::after{content:"–"}
+details[open] summary{margin-bottom:14px}
+.note{font-size:13px;color:var(--muted)}
+.ex{font-size:12px;color:var(--warn);font-weight:600}
+@media (prefers-reduced-motion:no-preference){.chip,.prod,.btn{transition:background-color .12s,border-color .12s}}
+.prod:disabled{opacity:.45;cursor:not-allowed}
+.ufrow{display:flex;gap:10px;align-items:stretch}
+select{font:inherit;font-size:16px;flex:1;min-width:0;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:var(--sunken);color:var(--ink)}
+select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.icmsbox{display:flex;flex-direction:column;justify-content:center;align-items:center;padding:4px 14px;border-radius:8px;background:var(--accent-soft);min-width:72px}
+.icmsbox .s{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.icmsbox strong{font-family:var(--display);font-size:24px;line-height:1;color:var(--ink)}
+.card.check{flex-direction:row;align-items:center;gap:12px;cursor:pointer;padding:14px 16px}
+.card.check input{appearance:none;-webkit-appearance:none;flex:none;width:26px;height:26px;margin:0;border:2px solid var(--muted);border-radius:6px;background:var(--sunken);display:grid;place-items:center;cursor:pointer}
+.card.check input::after{content:"";width:7px;height:13px;border:solid var(--accent-ink);border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px);opacity:0}
+.card.check input:checked{background:var(--accent);border-color:var(--accent)}
+.card.check input:checked::after{opacity:1}
+.card.check input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.card.check:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+.prod .why{display:block;font-size:12px;color:var(--warn);font-weight:600}
+.item.copo{border-left-color:var(--copo)}
+.truck i.c{background:var(--copo)}
+</style>
+
+<div class="wrap">
+  <header>
+    <svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 510.2362 113.3858" role="img" aria-label="Thermovac Embalagens Plásticas Ltda."><title>Thermovac</title>
+<defs>
+<clipPath id="clip-0">
+<path clip-rule="nonzero" d="M 440 0 L 508.480469 0 L 508.480469 60 L 440 60 Z M 440 0 "/>
+</clipPath>
+</defs>
+<path fill-rule="nonzero" fill="currentColor" fill-opacity="1" d="M 53.332031 30.785156 L 42.183594 30.785156 L 42.183594 71.273438 L 28.792969 71.273438 L 28.792969 30.785156 L 17.878906 30.785156 L 17.878906 19.636719 L 53.332031 19.636719 Z M 105.441406 71.273438 L 92.050781 71.273438 L 92.050781 49.828125 L 72.621094 49.828125 L 72.621094 71.273438 L 59.226562 71.273438 L 59.226562 19.636719 L 72.621094 19.636719 L 72.621094 39.609375 L 92.050781 39.609375 L 92.050781 19.636719 L 105.441406 19.636719 Z M 145.605469 71.273438 L 116.265625 71.273438 L 116.265625 19.636719 L 145.605469 19.636719 L 145.605469 30.785156 L 129.660156 30.785156 L 129.660156 39.6875 L 144.753906 39.6875 L 144.753906 50.835938 L 129.660156 50.835938 L 129.660156 60.125 L 145.605469 60.125 Z M 196.957031 71.273438 L 180.3125 71.273438 L 167.539062 51.53125 L 167.539062 71.273438 L 154.148438 71.273438 L 154.148438 19.636719 L 174.996094 19.636719 C 181.101562 19.636719 185.601562 21.46875 188.53125 25.132812 C 190.890625 28.089844 192.078125 31.558594 192.078125 35.546875 C 192.078125 40.125 190.726562 43.777344 188.003906 46.5 C 186.261719 48.242188 183.859375 49.453125 180.816406 50.140625 Z M 178.144531 36.292969 C 178.144531 34.449219 177.472656 32.902344 176.132812 31.636719 C 174.878906 30.449219 172.84375 29.855469 170.042969 29.855469 L 167.539062 29.855469 L 167.539062 42.785156 L 170.042969 42.785156 C 172.867188 42.785156 174.90625 42.191406 176.132812 41.003906 C 177.472656 39.714844 178.144531 38.140625 178.144531 36.292969 Z M 265 71.273438 L 251.609375 71.273438 L 247.800781 41.546875 L 235.339844 71.273438 L 230.023438 71.273438 L 218.128906 41.546875 L 213.753906 71.273438 L 200.363281 71.273438 L 209.109375 19.636719 L 222.421875 19.636719 L 232.851562 47.195312 L 243.867188 19.636719 L 257.261719 19.636719 Z M 328.363281 45.621094 C 328.363281 52.640625 326.027344 58.796875 321.371094 64.085938 C 316.054688 70.109375 308.855469 73.128906 299.785156 73.128906 C 290.726562 73.128906 283.542969 70.109375 278.226562 64.085938 C 273.566406 58.796875 271.230469 52.640625 271.230469 45.621094 C 271.230469 42.421875 271.863281 39.144531 273.128906 35.777344 C 274.378906 32.410156 276.070312 29.519531 278.1875 27.132812 C 283.5 21.109375 290.699219 18.089844 299.785156 18.089844 C 308.855469 18.089844 316.054688 21.109375 321.371094 27.132812 C 326.027344 32.425781 328.363281 38.589844 328.363281 45.621094 Z M 314.425781 45.621094 C 314.425781 41.984375 313.265625 38.835938 310.945312 36.179688 C 307.964844 32.785156 304.25 31.09375 299.785156 31.09375 C 296.703125 31.09375 293.914062 31.960938 291.410156 33.6875 C 288.921875 35.429688 287.140625 37.738281 286.070312 40.617188 C 285.464844 42.269531 285.167969 43.933594 285.167969 45.621094 C 285.167969 49.117188 286.328125 52.242188 288.648438 55.003906 C 291.527344 58.421875 295.230469 60.125 299.785156 60.125 C 304.324219 60.125 308.042969 58.433594 310.945312 55.039062 C 313.265625 52.332031 314.425781 49.195312 314.425781 45.621094 Z M 385.554688 19.636719 L 363.558594 71.273438 L 353.132812 71.273438 L 331.445312 19.636719 L 346.035156 19.636719 L 358.460938 51.027344 L 371 19.636719 Z M 439.988281 71.273438 L 425.667969 71.273438 L 422.339844 62.292969 L 403.824219 62.292969 L 400.277344 71.273438 L 386.109375 71.273438 L 405.941406 19.636719 L 420.570312 19.636719 Z M 418.777344 52.074219 L 413.167969 35.585938 L 407.476562 52.074219 Z M 483.105469 70.058594 C 478.722656 71.800781 474.65625 72.664062 470.929688 72.664062 C 464.425781 72.664062 458.605469 70.589844 453.460938 66.421875 C 446.90625 61.105469 443.628906 54.175781 443.628906 45.621094 C 443.628906 37.054688 446.90625 30.113281 453.460938 24.800781 C 458.605469 20.632812 464.464844 18.554688 471.042969 18.554688 C 474.617188 18.554688 478.644531 19.417969 483.105469 21.160156 L 483.105469 37.210938 C 481.84375 35.664062 480.566406 34.5 479.25 33.726562 C 476.847656 32.28125 474.28125 31.558594 471.523438 31.558594 C 468.050781 31.558594 465.019531 32.605469 462.4375 34.707031 C 459.1875 37.367188 457.5625 41.003906 457.5625 45.621094 C 457.5625 50.230469 459.1875 53.855469 462.4375 56.511719 C 465.019531 58.613281 468.050781 59.660156 471.523438 59.660156 C 474.28125 59.660156 476.847656 58.9375 479.25 57.492188 C 480.539062 56.742188 481.816406 55.570312 483.105469 54.007812 Z M 483.105469 70.058594 "/>
+<path fill-rule="nonzero" fill="currentColor" fill-opacity="1" d="M 217.847656 91.757812 L 224.609375 91.757812 L 224.609375 93.0625 L 219.6875 93.0625 L 219.6875 97.195312 L 224.351562 97.195312 L 224.351562 98.515625 L 219.6875 98.515625 L 219.6875 103.027344 L 224.863281 103.027344 L 224.863281 104.332031 L 217.847656 104.332031 Z M 227.625 91.757812 L 230.328125 91.757812 L 234.148438 101.960938 L 237.960938 91.757812 L 240.714844 91.757812 L 240.714844 104.332031 L 238.984375 104.332031 L 238.984375 93.148438 L 234.753906 104.332031 L 233.449219 104.332031 L 229.25 93.148438 L 229.25 104.332031 L 227.625 104.332031 Z M 245.832031 98.445312 L 245.832031 103.027344 L 247.160156 103.027344 C 248.21875 103.027344 249 102.84375 249.503906 102.472656 C 250.007812 102.101562 250.261719 101.523438 250.261719 100.738281 C 250.261719 99.949219 250.011719 99.371094 249.511719 99 C 249.007812 98.628906 248.226562 98.445312 247.160156 98.445312 Z M 245.832031 93.0625 L 245.832031 97.195312 L 247.160156 97.195312 C 248.101562 97.195312 248.796875 97.019531 249.246094 96.671875 C 249.695312 96.324219 249.917969 95.78125 249.917969 95.050781 C 249.917969 94.359375 249.683594 93.851562 249.207031 93.535156 C 248.734375 93.21875 247.957031 93.0625 246.878906 93.0625 Z M 244.035156 91.757812 L 247.285156 91.757812 C 248.761719 91.757812 249.886719 92.015625 250.652344 92.535156 C 251.417969 93.054688 251.800781 93.816406 251.800781 94.820312 C 251.800781 95.605469 251.589844 96.25 251.160156 96.746094 C 250.730469 97.246094 250.105469 97.578125 249.28125 97.742188 C 250.203125 97.902344 250.902344 98.230469 251.390625 98.726562 C 251.878906 99.21875 252.121094 99.855469 252.121094 100.636719 C 252.121094 101.917969 251.699219 102.859375 250.851562 103.449219 C 250.007812 104.039062 248.652344 104.332031 246.796875 104.332031 L 244.035156 104.332031 Z M 258.878906 93.347656 L 256.511719 99.710938 L 261.144531 99.710938 Z M 257.898438 91.757812 L 259.976562 91.757812 L 264.75 104.332031 L 262.777344 104.332031 L 261.644531 101.035156 L 256.019531 101.035156 L 254.816406 104.332031 L 252.960938 104.332031 Z M 266.503906 91.757812 L 268.34375 91.757812 L 268.34375 102.972656 L 273.222656 102.972656 L 273.222656 104.332031 L 266.503906 104.332031 Z M 279.988281 93.347656 L 277.621094 99.710938 L 282.257812 99.710938 Z M 279.007812 91.757812 L 281.085938 91.757812 L 285.859375 104.332031 L 283.886719 104.332031 L 282.757812 101.035156 L 277.128906 101.035156 L 275.929688 104.332031 L 274.070312 104.332031 Z M 296.773438 92.085938 L 296.691406 93.625 C 296.199219 93.363281 295.707031 93.171875 295.210938 93.050781 C 294.710938 92.925781 294.199219 92.863281 293.667969 92.863281 C 292.160156 92.863281 290.980469 93.304688 290.132812 94.199219 C 289.28125 95.089844 288.859375 96.335938 288.859375 97.933594 C 288.859375 99.621094 289.261719 100.921875 290.070312 101.828125 C 290.878906 102.738281 292.03125 103.191406 293.519531 103.191406 C 293.898438 103.191406 294.242188 103.164062 294.550781 103.105469 C 294.859375 103.050781 295.160156 102.964844 295.445312 102.847656 L 295.445312 98.769531 L 292.988281 98.769531 L 292.988281 97.464844 L 297.222656 97.464844 L 297.222656 103.8125 C 296.667969 104.050781 296.082031 104.222656 295.46875 104.34375 C 294.859375 104.457031 294.21875 104.511719 293.546875 104.511719 C 291.421875 104.511719 289.78125 103.957031 288.621094 102.839844 C 287.464844 101.726562 286.886719 100.132812 286.886719 98.0625 C 286.886719 96.058594 287.492188 94.472656 288.695312 93.304688 C 289.902344 92.140625 291.539062 91.558594 293.605469 91.558594 C 294.199219 91.558594 294.761719 91.605469 295.300781 91.691406 C 295.835938 91.777344 296.328125 91.910156 296.773438 92.085938 Z M 300.152344 91.757812 L 306.910156 91.757812 L 306.910156 93.0625 L 301.992188 93.0625 L 301.992188 97.195312 L 306.65625 97.195312 L 306.65625 98.515625 L 301.992188 98.515625 L 301.992188 103.027344 L 307.167969 103.027344 L 307.167969 104.332031 L 300.152344 104.332031 Z M 309.929688 91.757812 L 312.109375 91.757812 L 317.84375 102.191406 L 317.84375 91.757812 L 319.53125 91.757812 L 319.53125 104.332031 L 317.28125 104.332031 L 311.640625 94.023438 L 311.640625 104.332031 L 309.929688 104.332031 Z M 328.921875 91.953125 L 328.878906 93.472656 C 328.519531 93.273438 328.128906 93.121094 327.71875 93.015625 C 327.308594 92.914062 326.886719 92.863281 326.445312 92.863281 C 325.703125 92.863281 325.125 93.019531 324.714844 93.332031 C 324.3125 93.644531 324.109375 94.082031 324.109375 94.648438 C 324.109375 95.371094 324.847656 96.15625 326.328125 97.011719 C 326.597656 97.167969 326.808594 97.289062 326.953125 97.378906 C 327.996094 97.984375 328.722656 98.550781 329.117188 99.070312 C 329.515625 99.59375 329.714844 100.207031 329.714844 100.910156 C 329.714844 101.988281 329.304688 102.863281 328.496094 103.523438 C 327.683594 104.183594 326.621094 104.511719 325.304688 104.511719 C 324.765625 104.511719 324.238281 104.460938 323.738281 104.363281 C 323.230469 104.261719 322.765625 104.113281 322.332031 103.917969 L 322.511719 102.410156 C 322.933594 102.671875 323.390625 102.871094 323.882812 103.007812 C 324.371094 103.144531 324.875 103.210938 325.386719 103.210938 C 326.15625 103.210938 326.75 103.035156 327.175781 102.6875 C 327.597656 102.339844 327.808594 101.855469 327.808594 101.234375 C 327.808594 100.734375 327.660156 100.300781 327.359375 99.933594 C 327.058594 99.566406 326.328125 99.054688 325.160156 98.386719 C 323.960938 97.695312 323.175781 97.113281 322.796875 96.636719 C 322.414062 96.164062 322.226562 95.617188 322.226562 94.996094 C 322.226562 93.984375 322.601562 93.160156 323.363281 92.527344 C 324.121094 91.894531 325.113281 91.574219 326.328125 91.574219 C 326.78125 91.574219 327.222656 91.605469 327.648438 91.667969 C 328.074219 91.730469 328.496094 91.828125 328.921875 91.953125 Z M 344.652344 93.0625 L 344.652344 97.71875 L 345.957031 97.71875 C 346.960938 97.71875 347.675781 97.535156 348.097656 97.167969 C 348.523438 96.796875 348.738281 96.179688 348.738281 95.3125 C 348.738281 94.503906 348.515625 93.925781 348.058594 93.582031 C 347.605469 93.234375 346.820312 93.0625 345.695312 93.0625 Z M 342.8125 91.757812 L 345.832031 91.757812 C 347.449219 91.757812 348.652344 92.050781 349.441406 92.640625 C 350.226562 93.226562 350.621094 94.117188 350.621094 95.324219 C 350.621094 96.617188 350.210938 97.558594 349.394531 98.152344 C 348.574219 98.746094 347.273438 99.042969 345.484375 99.042969 L 344.652344 99.042969 L 344.652344 104.332031 L 342.8125 104.332031 Z M 352.871094 91.757812 L 354.710938 91.757812 L 354.710938 102.972656 L 359.589844 102.972656 L 359.589844 104.332031 L 352.871094 104.332031 Z M 365.570312 93.347656 L 363.203125 99.710938 L 367.839844 99.710938 Z M 364.589844 91.757812 L 366.667969 91.757812 L 371.441406 104.332031 L 369.46875 104.332031 L 368.335938 101.035156 L 362.710938 101.035156 L 361.511719 104.332031 L 359.652344 104.332031 Z M 366.289062 87.460938 L 368.1875 87.460938 L 365.234375 90.597656 L 364.144531 90.597656 Z M 379.1875 91.953125 L 379.144531 93.472656 C 378.785156 93.273438 378.394531 93.121094 377.984375 93.015625 C 377.574219 92.914062 377.152344 92.863281 376.710938 92.863281 C 375.96875 92.863281 375.390625 93.019531 374.984375 93.332031 C 374.578125 93.644531 374.371094 94.082031 374.371094 94.648438 C 374.371094 95.371094 375.113281 96.15625 376.59375 97.011719 C 376.867188 97.167969 377.070312 97.289062 377.21875 97.378906 C 378.261719 97.984375 378.988281 98.550781 379.382812 99.070312 C 379.777344 99.59375 379.976562 100.207031 379.976562 100.910156 C 379.976562 101.988281 379.570312 102.863281 378.761719 103.523438 C 377.949219 104.183594 376.886719 104.511719 375.570312 104.511719 C 375.027344 104.511719 374.507812 104.460938 374.003906 104.363281 C 373.496094 104.261719 373.027344 104.113281 372.597656 103.917969 L 372.777344 102.410156 C 373.199219 102.671875 373.65625 102.871094 374.148438 103.007812 C 374.636719 103.144531 375.140625 103.210938 375.652344 103.210938 C 376.421875 103.210938 377.015625 103.035156 377.441406 102.6875 C 377.863281 102.339844 378.074219 101.855469 378.074219 101.234375 C 378.074219 100.734375 377.925781 100.300781 377.625 99.933594 C 377.324219 99.566406 376.59375 99.054688 375.425781 98.386719 C 374.226562 97.695312 373.4375 97.113281 373.0625 96.636719 C 372.679688 96.164062 372.488281 95.617188 372.488281 94.996094 C 372.488281 93.984375 372.867188 93.160156 373.628906 92.527344 C 374.386719 91.894531 375.378906 91.574219 376.59375 91.574219 C 377.046875 91.574219 377.484375 91.605469 377.914062 91.667969 C 378.339844 91.730469 378.761719 91.828125 379.1875 91.953125 Z M 381.242188 91.757812 L 389.882812 91.757812 L 389.882812 93.097656 L 386.480469 93.097656 L 386.480469 104.332031 L 384.640625 104.332031 L 384.640625 93.097656 L 381.242188 93.097656 Z M 391.957031 91.757812 L 393.796875 91.757812 L 393.796875 104.332031 L 391.957031 104.332031 Z M 405.652344 91.988281 L 405.652344 93.507812 C 405.257812 93.308594 404.839844 93.160156 404.40625 93.0625 C 403.96875 92.964844 403.507812 92.917969 403.019531 92.917969 C 401.5625 92.917969 400.433594 93.355469 399.628906 94.226562 C 398.824219 95.101562 398.421875 96.324219 398.421875 97.898438 C 398.421875 99.546875 398.847656 100.835938 399.691406 101.769531 C 400.539062 102.703125 401.699219 103.171875 403.167969 103.171875 C 403.613281 103.171875 404.050781 103.125 404.480469 103.027344 C 404.90625 102.929688 405.328125 102.785156 405.738281 102.589844 L 405.738281 104.078125 C 405.292969 104.226562 404.839844 104.335938 404.375 104.410156 C 403.914062 104.476562 403.421875 104.511719 402.898438 104.511719 C 400.96875 104.511719 399.414062 103.917969 398.230469 102.726562 C 397.046875 101.53125 396.453125 99.949219 396.453125 97.972656 C 396.453125 96.035156 397.035156 94.480469 398.195312 93.308594 C 399.359375 92.140625 400.902344 91.558594 402.820312 91.558594 C 403.289062 91.558594 403.757812 91.59375 404.226562 91.667969 C 404.695312 91.742188 405.171875 91.847656 405.652344 91.988281 Z M 412.804688 93.347656 L 410.4375 99.710938 L 415.070312 99.710938 Z M 411.824219 91.757812 L 413.902344 91.757812 L 418.671875 104.332031 L 416.703125 104.332031 L 415.570312 101.035156 L 409.945312 101.035156 L 408.742188 104.332031 L 406.886719 104.332031 Z M 426.421875 91.953125 L 426.378906 93.472656 C 426.019531 93.273438 425.628906 93.121094 425.21875 93.015625 C 424.808594 92.914062 424.386719 92.863281 423.945312 92.863281 C 423.203125 92.863281 422.625 93.019531 422.21875 93.332031 C 421.8125 93.644531 421.609375 94.082031 421.609375 94.648438 C 421.609375 95.371094 422.347656 96.15625 423.828125 97.011719 C 424.101562 97.167969 424.304688 97.289062 424.453125 97.378906 C 425.5 97.984375 426.222656 98.550781 426.617188 99.070312 C 427.011719 99.59375 427.210938 100.207031 427.210938 100.910156 C 427.210938 101.988281 426.804688 102.863281 425.996094 103.523438 C 425.183594 104.183594 424.121094 104.511719 422.804688 104.511719 C 422.265625 104.511719 421.738281 104.460938 421.238281 104.363281 C 420.730469 104.261719 420.265625 104.113281 419.832031 103.917969 L 420.011719 102.410156 C 420.433594 102.671875 420.890625 102.871094 421.382812 103.007812 C 421.871094 103.144531 422.375 103.210938 422.886719 103.210938 C 423.65625 103.210938 424.25 103.035156 424.675781 102.6875 C 425.097656 102.339844 425.308594 101.855469 425.308594 101.234375 C 425.308594 100.734375 425.160156 100.300781 424.859375 99.933594 C 424.5625 99.566406 423.828125 99.054688 422.660156 98.386719 C 421.460938 97.695312 420.671875 97.113281 420.296875 96.636719 C 419.914062 96.164062 419.726562 95.617188 419.726562 94.996094 C 419.726562 93.984375 420.101562 93.160156 420.863281 92.527344 C 421.621094 91.894531 422.613281 91.574219 423.828125 91.574219 C 424.28125 91.574219 424.722656 91.605469 425.148438 91.667969 C 425.574219 91.730469 425.996094 91.828125 426.421875 91.953125 Z M 440.3125 91.757812 L 442.152344 91.757812 L 442.152344 102.972656 L 447.03125 102.972656 L 447.03125 104.332031 L 440.3125 104.332031 Z M 446.066406 91.757812 L 454.710938 91.757812 L 454.710938 93.097656 L 451.308594 93.097656 L 451.308594 104.332031 L 449.46875 104.332031 L 449.46875 93.097656 L 446.066406 93.097656 Z M 458.625 93.0625 L 458.625 103.027344 L 459.304688 103.027344 C 461.03125 103.027344 462.351562 102.601562 463.253906 101.746094 C 464.160156 100.890625 464.613281 99.65625 464.613281 98.039062 C 464.613281 96.328125 464.195312 95.074219 463.359375 94.269531 C 462.523438 93.464844 461.21875 93.0625 459.441406 93.0625 Z M 456.785156 91.757812 L 459.261719 91.757812 C 461.746094 91.757812 463.582031 92.269531 464.773438 93.296875 C 465.964844 94.324219 466.5625 95.902344 466.5625 98.039062 C 466.5625 100.066406 465.929688 101.617188 464.671875 102.703125 C 463.414062 103.789062 461.609375 104.332031 459.261719 104.332031 L 456.785156 104.332031 Z M 473.550781 93.347656 L 471.179688 99.710938 L 475.816406 99.710938 Z M 472.566406 91.757812 L 474.648438 91.757812 L 479.417969 104.332031 L 477.445312 104.332031 L 476.316406 101.035156 L 470.691406 101.035156 L 469.488281 104.332031 L 467.628906 104.332031 Z M 481.527344 102.304688 L 483.496094 102.304688 L 483.496094 104.332031 L 481.527344 104.332031 Z M 481.527344 102.304688 "/>
+<path fill-rule="evenodd" fill="currentColor" fill-opacity="1" d="M 210.878906 91.757812 L 17.878906 91.757812 L 17.878906 104.332031 L 210.878906 104.332031 Z M 210.878906 91.757812 "/>
+<g clip-path="url(#clip-0)">
+<path fill="none" stroke-width="1.2651" stroke-linecap="butt" stroke-linejoin="miter" stroke="currentColor" stroke-opacity="1" stroke-miterlimit="22.925586" d="M 488.304152 104.706224 C 491.041557 104.706224 493.256616 102.487238 493.256616 99.753761 C 493.256616 97.016356 491.041557 94.801297 488.304152 94.801297 C 485.570675 94.801297 483.351688 97.016356 483.351688 99.753761 C 483.351688 102.487238 485.570675 104.706224 488.304152 104.706224 Z M 488.304152 104.706224 " transform="matrix(0.994612, 0, 0, -0.994612, 0.994662, 112.774909)"/>
+</g>
+<path fill-rule="nonzero" fill="currentColor" fill-opacity="1" d="M 484.621094 16.175781 L 484.621094 10.859375 L 486.882812 10.859375 C 487.453125 10.859375 487.863281 10.90625 488.121094 11 C 488.378906 11.097656 488.585938 11.265625 488.742188 11.511719 C 488.894531 11.753906 488.972656 12.035156 488.972656 12.347656 C 488.972656 12.75 488.859375 13.078125 488.625 13.335938 C 488.390625 13.597656 488.039062 13.761719 487.574219 13.828125 C 487.804688 13.964844 487.996094 14.113281 488.148438 14.273438 C 488.296875 14.4375 488.5 14.726562 488.753906 15.136719 L 489.40625 16.175781 L 488.121094 16.175781 L 487.351562 15.015625 C 487.074219 14.601562 486.886719 14.34375 486.78125 14.234375 C 486.679688 14.128906 486.574219 14.054688 486.460938 14.015625 C 486.34375 13.976562 486.164062 13.953125 485.917969 13.953125 L 485.699219 13.953125 L 485.699219 16.175781 Z M 485.699219 13.109375 L 486.492188 13.109375 C 487.007812 13.109375 487.328125 13.085938 487.457031 13.042969 C 487.585938 13 487.6875 12.925781 487.757812 12.816406 C 487.832031 12.710938 487.867188 12.578125 487.867188 12.417969 C 487.867188 12.238281 487.820312 12.09375 487.722656 11.984375 C 487.628906 11.875 487.492188 11.804688 487.320312 11.777344 C 487.234375 11.761719 486.972656 11.757812 486.535156 11.757812 L 485.699219 11.757812 Z M 485.699219 13.109375 "/>
+</svg>
+    <div class="hd"><h1>Orçamento</h1><div class="sub">Tabela set/2026 · preços NET (sem PIS/COFINS)</div></div>
+  </header>
+
+  <section class="card ufcard">
+    <div class="field">
+      <label class="lbl" for="uf">UF do cliente</label>
+      <div class="ufrow"><select id="uf"></select><div class="icmsbox"><span class="s">ICMS</span><strong id="icmsTxt">12%</strong></div></div>
+      <div class="field" id="scField" hidden><span class="lbl">Cliente em SC é contribuinte de ICMS?</span><div class="chips" id="scChips"></div></div>
+      <span class="note" id="ufNote">Produto sai de Santa Catarina. Escolha o estado do cliente e o ICMS é definido automaticamente.</span>
+    </div>
+  </section>
+
+  <label class="card check" for="isento">
+    <input type="checkbox" id="isento">
+    <span><strong>Cliente isento de IPI</strong><br><span class="note" id="isentoNote">Desmarcado: IPI de 15% em potes e copos e 5% em tampas é somado ao total.</span></span>
+  </label>
+
+  <details class="card" id="condCard">
+    <summary><h2>Condições do pedido</h2></summary>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div class="grid2">
+        <div class="field"><label class="lbl" for="cliente">Cliente</label><input type="text" id="cliente" placeholder="Nome do cliente"></div>
+        <div class="field"><label class="lbl" for="data">Data</label><input type="date" id="data"></div>
+      </div>
+      <div class="field"><span class="lbl">ICMS</span><div class="chips" data-set="icms"></div><span class="note">Definido pela UF do cliente; toque aqui só se precisar trocar manualmente. Saída de SC: 7% para N, NE, CO e ES; 12% para Sul e Sudeste; dentro de SC, 12% para contribuinte e 17% para não contribuinte (só copos e tampas 75/80 mm têm preço em 17%).</span></div>
+      <div class="field"><label class="lbl" for="pagTxt">Forma de pagamento</label><input type="text" id="pagTxt" placeholder="Ex.: 28 dias, antecipado, 30/60/90"></div>
+      <div class="field"><span class="lbl">Ajuste no preço pela condição</span><div class="chips" id="ajTipo"></div><span class="note">Tabela: antecipado até 3% de desconto; 45 dias com 3% de acréscimo. Deixe 0 se não houver ajuste.</span></div>
+      <div class="grid2">
+        <div class="field"><label class="lbl" for="ajuste">Ajuste (%)</label><input type="number" id="ajuste" min="0" max="20" step="0.5" inputmode="decimal" placeholder="0"></div>
+        <div class="field"><label class="lbl" for="dcopo">Desconto copo liso (%)</label><input type="number" id="dcopo" min="0" max="3" step="0.5" inputmode="decimal"></div>
+      </div>
+      <div class="grid2">
+        <div class="field"><label class="lbl" for="com">Sua comissão (%)</label><input type="number" id="com" min="0" max="30" step="0.5" inputmode="decimal"></div>
+        <div class="field"><label class="lbl" for="val">Validade (dias)</label><input type="number" id="val" min="1" max="60" inputmode="numeric"></div>
+      </div>
+      <span class="note">Preços NET da tabela de setembro/2026, sem PIS/COFINS. Mínimo para qualquer item impresso: 50 milheiros; clichê não incluso. Desconto do copo liso: até 3%.</span>
+    </div>
+  </details>
+
+  <section class="card" id="formCard">
+    <h2><span id="formTitle">Adicionar item</span><button class="btn small ghost" id="cancelEdit" hidden>Cancelar</button></h2>
+    <div class="field"><span class="lbl"><b>1</b>Segmento</span><div class="chips" id="fSeg"></div></div>
+    <div class="field"><span class="lbl"><b>2</b>Pote, copo ou tampa</span><div class="chips" id="fTipo"></div></div>
+    <div class="field"><span class="lbl"><b>3</b>Cor</span><div class="chips" id="fCor"></div></div>
+    <div class="field"><span class="lbl"><b>4</b>Liso ou impresso</span><div class="chips" id="fImp"></div></div>
+    <div class="field"><span class="lbl"><b>5</b>Produto</span><div class="prods" id="fProd"></div></div>
+    <div class="field">
+      <label class="lbl" for="fCx"><b>6</b>Quantidade</label>
+      <div class="chips" id="fUnit"></div>
+      <div class="qty">
+        <button class="btn" id="palMinus" aria-label="Menos um pallet">− pallet</button>
+        <input type="number" id="fCx" min="0" inputmode="numeric">
+        <button class="btn" id="palPlus" aria-label="Mais um pallet">+ pallet</button>
+      </div>
+    </div>
+    <div class="preview" id="fPrev"></div>
+    <button class="btn primary" id="addBtn">Adicionar ao orçamento</button>
+  </section>
+
+  <section class="card">
+    <h2>Itens <span class="ex" id="exTag">exemplo</span></h2>
+    <div class="items" id="items"></div>
+  </section>
+
+  <section class="card">
+    <h2>Caminhão</h2>
+    <div class="truck" id="truck" aria-label="Pallets ocupados no caminhão"></div>
+    <div class="legend"><span style="--c:var(--accent)">Potes</span><span style="--c:var(--copo)">Copos</span><span style="--c:var(--tampa)">Tampas</span><span style="--c:var(--line)">Livre</span></div>
+    <div class="meta" id="truckTxt"></div>
+  </section>
+
+  <section class="card">
+    <h2>Resumo</h2>
+    <dl id="sum"></dl>
+    <div class="alerts" id="alerts"></div>
+  </section>
+
+  <section class="card">
+    <h2>Mensagem para o cliente</h2>
+    <div class="note">Texto pronto para colar no WhatsApp ou e-mail. Não mostra a sua comissão.</div>
+    <textarea id="msg" readonly></textarea>
+    <div class="row"><button class="btn primary" id="copyBtn">Copiar mensagem</button><span class="note" id="copyNote" role="status"></span></div>
+  </section>
+
+  <section class="card">
+    <h2>Novo orçamento</h2>
+    <div class="note">Apaga os itens e o cliente. As condições ficam como estão.</div>
+    <div class="row" id="resetRow"></div>
+  </section>
+
+  <p class="note">Preços NET (sem PIS/COFINS), tabela Thermovac de setembro/2026. Pallet: 20 caixas de potes ou 28 de tampas 105 mm. Copos e tampas 75/80 mm usam a mesma caixa dos potes (0,143 m³); a página considera 20 caixas por pallet, a confirmar. Caminhão fechado: 22 pallets. Produto sai de Santa Catarina, frete FOB. A confirmar com a Thermovac: código da sobretampa 75 mm impressa, preço do PTLI0111 impresso e quais copos têm boca 75 mm.</p>
+</div>
+
+<div class="bar"><div class="in">
+  <div><div class="s">Total com IPI</div><div class="tot" id="barTot">R$ 0,00</div></div>
+  <div style="text-align:right"><div class="s">Pallets</div><div class="tot" id="barPal">0 / 22</div></div>
+</div></div>
+
+<script>
+(function(){
+// ---------- Tabela Thermovac setembro/2026 · preços NET (sem PIS/COFINS) ----------
+// Potes 100 mm: [código, descrição, aplicação, liso12, liso7, lisoCx, imp12, imp7, impCx, pesoCxLiso, pesoCxImpresso]
+const POTES=[
+["PTLI0131","Pote TR 270 ml PLUS (6,0 g) aba reta","Sorvetes",208.55,194.52,1.190,239.82,223.70,1.290,8.3,9.0],
+["PTLI0125","Pote BR 270 ml PLUS (6,0 g) aba reta","Sorvetes",208.55,194.52,1.190,239.82,223.70,1.290,8.3,9.0],
+["PTLI0144","Pote BR 370 ml PLUS (7,0 g)","Sorvetes",243.30,226.94,0.836,279.78,260.98,0.875,7.1,7.4],
+["PTLI0143","Pote TR 370 ml PLUS (7,0 g)","Sorvetes",243.30,226.94,0.836,279.78,260.98,0.875,7.4,7.4],
+["PTLI0113","Pote TR 460 ml PLUS (9,0 g)","Sorvetes",312.82,291.77,0.925,359.73,335.55,0.990,9.3,9.9],
+["PTLI0114","Pote BR 460 ml PLUS (9,0 g)","Sorvetes",312.82,291.77,0.925,359.73,335.55,0.990,9.3,9.9],
+["PTLI0129","Pote BR 270 ml (7,0 g) aba reta","Manteigas",221.80,206.89,1.190,254.36,237.26,1.290,9.5,10.3],
+["PTLI0126","Pote TR 270 ml (7,0 g) aba reta","Manteigas",221.80,206.89,1.190,254.36,237.26,1.290,9.5,10.3],
+["PTLI0128","Pote TR 270 ml (9,0 g) aba reta","Doces e requeijão",284.39,265.26,1.190,327.04,305.06,1.290,11.9,12.9],
+["PTLI0134","Pote BR 270 ml (9,0 g) aba reta","Manteigas",284.39,265.26,1.190,327.04,305.06,1.290,11.9,12.9],
+["PTLI0133","Pote TR 370 ml (13,8 g)","Doces e requeijão",437.43,408.10,0.836,501.46,467.76,0.875,12.8,13.4],
+["PTLI0132","Pote TR 370 ml (13,8 g) aba curva","Doces e requeijão",437.43,408.10,0.836,501.46,467.76,0.875,12.8,13.4],
+["PTLI0111","Pote BR 370 ml (11,5 g)","Natas e coalhada",401.06,372.88,0.836,417.88,389.79,0.875,10.9,11.4],
+["PTLI0145","Pote BR 370 ml (14,0 g)","Natas e doces",437.51,408.10,0.836,501.46,467.76,0.875,13.0,13.6],
+["PTLI0108","Pote TR 600 ml (13,5 g) aba reta","Doces, manteigas e iogurtes",437.27,407.89,0.682,501.46,467.76,0.715,10.5,11.0],
+["PTLI0109","Pote TR 600 ml (9,0 g) aba reta","Atacado (multiuso)",284.39,265.26,0.682,328.14,306.06,0.715,7.4,7.7],
+["PTLI0107","Pote BR 600 ml (13,5 g) aba reta","Manteigas",437.27,407.89,0.682,501.46,467.76,0.715,10.5,11.0]];
+// Tampas 105 mm: [código, descrição, aplicação, liso12, liso7, imp12, imp7, cor]
+const T105=[
+["TPLI0120","Tampa transparente 105 mm","Sorvetes (sem selo)",121.53,113.36,139.76,130.35,"Transparente"],
+["TPLI0121","Tampa branca 105 mm","Sorvetes (sem selo)",121.53,113.36,139.76,130.35,"Branco"],
+["TPLI0104","Sobretampa transparente 105 mm","Laticínios, doces, temperos",121.53,113.36,139.76,130.35,"Transparente"],
+["TPLI0116","Sobretampa branca 105 mm","Laticínios, doces, temperos",121.53,113.36,139.76,130.35,"Branco"],
+["TPLI0078","Sobretampa vermelha 105 mm","Laticínios, doces, temperos",133.69,124.70,153.74,143.41,"Vermelho"],
+["TPLI0118","Sobretampa verde 105 mm","Laticínios, doces, temperos",133.69,124.70,153.74,143.41,"Verde"],
+["TPLI0105","Sobretampa amarela 105 mm","Laticínios, doces, temperos",133.69,124.70,153.74,143.41,"Amarelo"],
+["TPLI0106","Sobretampa preta 105 mm","Laticínios, doces, temperos",133.69,124.70,153.74,143.41,"Preto"],
+["TPLI0119","Sobretampa lilás 105 mm","Laticínios, doces, temperos",133.69,124.70,153.74,143.41,"Lilás"],
+["TPLI0122","Sobretampa azul 105 mm","Laticínios, doces, temperos",133.69,124.70,153.74,143.41,"Azul"]];
+// Copos: [código, descrição, aplicação, icms12, icms7, icms17 (0 = sem preço), cxLiso, cxImpresso, pesoCx]
+const COPOS=[
+["CPLI0124","Copo TR 110/140 ml (3,6 g)","Água / sorvete",141.81,132.13,150.81,1.600,1.890,8.05],
+["CPLI0136","Copo BCO 110/140 ml (3,6 g)","Sorvete",141.81,132.13,150.81,1.600,1.890,8.05],
+["CPLI0007","Copo TR 200/240 ml (4,5 g)","Água / suco",177.27,165.20,188.57,1.600,1.840,9.53],
+["CPLI0077","Copo TR PLUS 200/240 ml (4,5 g)","Água / água de coco / suco",186.13,173.43,197.96,1.600,1.840,9.53],
+["CPLI0019","Copo TR 300/340 ml (6,0 g)","Água / suco",236.21,220.08,251.20,1.360,1.620,10.97],
+["CPLI0099","Copo TR PLUS 300/340 ml água de coco (6,1 g)","Água / água de coco / suco",248.02,231.11,263.79,1.360,1.620,11.13],
+["CPLI0155","Copo TR PLUS 300/340 ml suco/água de coco (7,7 g)","Água / água de coco / suco",313.02,291.60,332.86,1.320,1.620,13.72],
+["CPLI0098","Copo BCO 200/240 ml (5,0 g)","Tempero / suco",186.87,174.10,198.72,1.600,1.840,10.45],
+["CPLI0173","Copo BCO 200/240 ml (7,0 g)","Tempero / suco",268.85,250.51,283.05,1.560,1.840,14.13],
+["CPLI0015","Copo BCO 300/340 ml (6,2 g)","Suco",228.97,213.34,243.51,1.360,1.620,11.29],
+["CPLI0051","Copo BCO PLUS 300/340 ml (7,1 g)","Água de coco / suco",264.42,246.38,281.22,1.360,1.620,11.50],
+["CPLI0018","Copo BCO 300/340 ml (7,1 g)","Suco",264.42,246.38,281.22,1.360,1.620,12.75],
+["CPLI0174","Copo BCO 300/340 ml (7,5 g)","Suco",279.37,260.27,297.08,1.320,1.620,13.40],
+["CPLI0127","Copo TR 140/160 ml (5,0 g) fundo redondo","Coalhada / sorvete",189.42,176.41,201.36,2.000,2.380,13.11],
+["CPLI0135","Copo BCO 140/160 ml (5,0 g) fundo redondo","Coalhada / sorvete",189.42,176.41,201.36,2.000,2.380,13.11],
+["CPLI0172","Copo BCO 140/180 ml (5,0 g) fundo quadrado","Coalhada / sorvete",189.42,176.41,201.36,1.600,1.890,10.70],
+["CPLI0008","Copo TR sundae 180 ml (4,5 g)","Sorvete",183.81,173.73,0,1.720,2.025,11.15],
+["CPLI0016","Copo TR 140/170 ml (4,8 g) boca 68 mm","Iogurte",181.85,169.41,193.38,2.255,2.360,12.58],
+["CPLI0012","Copo BCO 140/170 ml (4,8 g) boca 68 mm","Iogurte",181.85,169.41,193.38,2.255,2.360,12.58],
+["CPLI0148","Copo TR 130/150 ml (4,8 g) boca 68 mm convexo","Iogurte",181.85,169.41,193.38,2.255,2.360,12.58],
+["CPLI0149","Copo BCO 130/150 ml (4,8 g) boca 68 mm convexo","Iogurte",181.85,169.41,193.38,2.255,2.360,12.58],
+["CPLI0153","Copo BCO 160/190 ml (5,0 g) boca 68 mm","Iogurte",227.31,211.79,241.74,2.035,2.145,14.09],
+// Linha biodegradável Green
+["CPLI0157","Copo Green TR 250/300 ml (5,6 g) onda","Água / suco / sorvete",230.82,215.11,245.53,1.320,1.620,10.32],
+["CPLI0162","Copo Green TR PLUS 250/300 ml (5,6 g) onda","Água / suco / sorvete",236.00,219.88,250.97,1.320,1.620,10.32],
+["CPLI0161","Copo Green BCO 250/300 ml (5,6 g) onda","Suco / sorvete",230.82,215.11,245.53,1.320,1.620,10.32],
+["CPLI0164","Copo Green TR 200/240 ml (4,5 g)","Água / suco",198.71,185.19,211.37,1.600,1.840,9.53],
+["CPLI0167","Copo Green TR PLUS 200/240 ml (4,5 g)","Água / suco",208.64,194.41,221.90,1.600,1.840,9.53],
+["CPLI0163","Copo Green TR 300/340 ml (6,0 g)","Água / suco",264.77,246.70,281.58,1.360,1.620,10.97],
+["CPLI0168","Copo Green TR PLUS 300/340 ml água de coco (6,1 g)","Água / água de coco / suco",278.02,259.07,295.70,1.360,1.620,10.97],
+["CPLI0169","Copo Green TR PLUS 300/340 ml suco/água de coco (7,7 g)","Água / água de coco / suco",350.89,326.86,373.08,1.320,1.620,13.72],
+["CPLI0170","Copo Green BCO 200/240 ml (5,0 g)","Tempero / suco",209.46,195.17,222.76,1.600,1.840,10.45],
+["CPLI0165","Copo Green BCO 300/340 ml (6,2 g)","Suco",256.66,239.14,272.96,1.360,1.620,11.29],
+["CPLI0166","Copo Green BCO 300/340 ml (7,1 g)","Suco",296.40,276.17,315.22,1.360,1.620,12.75],
+["CPLI0123","Copo Green TR 110/140 ml (3,6 g)","Água / sorvete",148.57,138.43,157.99,1.600,1.890,8.05],
+["CPLI0125","Copo Green BCO 110/140 ml (3,6 g)","Sorvete",148.57,138.42,157.99,1.600,1.890,8.05],
+["CPLI0030","Copo Green BCO 140/180 ml (5,0 g) fundo quadrado","Coalhada / sorvete",210.47,196.01,223.74,1.600,1.890,10.70],
+["CPLI0128","Copo Green BCO 140/160 ml (5,0 g) fundo redondo","Coalhada / sorvete",210.47,196.01,223.74,2.000,2.380,13.11],
+["CPLI0017","Copo Green TR 140/170 ml (4,8 g) boca 68 mm","Iogurte",202.05,188.24,214.86,2.255,2.360,12.58],
+["CPLI0011","Copo Green BCO 140/170 ml (4,8 g) boca 68 mm","Iogurte",202.05,188.24,214.86,2.255,2.360,12.58],
+["CPLI0154","Copo Green BCO 160/190 ml (5,0 g) boca 68 mm","Iogurte",252.56,235.32,268.61,2.035,2.145,14.09]];
+// Tampas 75/80 mm: [código, descrição, aplicação, icms12, icms7, icms17, cxLiso, pesoCx, cor]
+// Sobretampa 75 mm impressa (tabela sem código próprio): 128,52 / 119,76 / 136,66, caixa 2,690, 7,4 kg
+const T75_IMP=[128.52,119.76,136.66], T75_IMP_CX=2.690, T75_IMP_PESO=7.4;
+const T75=[
+["TPLI0082","Tampa transparente sundae 80 mm","Sorvete (copo sundae)",119.88,113.30,141.74,2.520,7.00,"Transparente"],
+["TPLI0071","Sobretampa transparente 75 mm (2,3 g)","Todos os copos 75 mm",107.10,99.80,113.12,2.520,6.93,"Transparente"],
+["TPLI0072","Sobretampa azul 75 mm (2,3 g)","Todos os copos 75 mm",107.10,99.80,113.12,2.690,7.07,"Azul"],
+["TPLI0073","Sobretampa vermelha 75 mm (2,3 g)","Todos os copos 75 mm",107.10,99.80,113.12,2.690,7.07,"Vermelho"],
+["TPLI0074","Sobretampa amarela 75 mm (2,3 g)","Todos os copos 75 mm",107.10,99.80,113.12,2.690,7.07,"Amarelo"],
+["TPLI0075","Sobretampa verde 75 mm (2,3 g)","Todos os copos 75 mm",107.10,99.80,113.12,2.520,6.63,"Verde"],
+["TPLI0076","Sobretampa branca 75 mm (2,3 g)","Todos os copos 75 mm",107.10,99.80,113.12,2.690,7.40,"Branco"],
+["TPLI0079","Sobretampa lilás 75 mm (2,3 g)","Todos os copos 75 mm",107.10,99.80,113.12,2.690,7.07,"Lilás"],
+["TPLI0080","Sobretampa azul claro 75 mm (2,3 g)","Todos os copos 75 mm",107.10,99.80,113.12,2.690,7.07,"Azul claro"],
+["TPLI0081","Sobretampa laranja 75 mm (2,3 g)","Todos os copos 75 mm",107.09,99.80,113.12,2.690,7.07,"Laranja"]];
+
+const P={};
+const corTxt=d=>/ TR |transparente/i.test(d)?"Transparente":"Branco";
+POTES.forEach(r=>P[r[0]]={code:r[0],name:r[1],app:r[2],tipo:"Pote",fam:"pote",cor:corTxt(r[1]),
+  liso:[r[3],r[4],0],imp:[r[6],r[7],0],cx:[r[5],r[8]],peso:[r[9],r[10]],cxPal:20,linha:r[1].includes("PLUS")?"Sorvete":"Laticínio"});
+T105.forEach(r=>P[r[0]]={code:r[0],name:r[1],app:r[2],tipo:"Tampa",fam:"t105",cor:r[7],
+  liso:[r[3],r[4],0],imp:[r[5],r[6],0],cx:[1.2,1.2],peso:[6.0,6.0],cxPal:28,linha:(r[0]==="TPLI0120"||r[0]==="TPLI0121")?"Sorvete":"Laticínio"});
+COPOS.forEach(r=>P[r[0]]={code:r[0],name:r[1],app:r[2],tipo:"Copo",fam:"copo",cor:corTxt(r[1]),
+  liso:[r[3],r[4],r[5]],imp:[r[3],r[4],r[5]],cx:[r[6],r[7]],peso:[r[8],r[8]],cxPal:20,linha:null,green:r[1].includes("Green")});
+T75.forEach(r=>P[r[0]]={code:r[0],name:r[1],app:r[2],tipo:"Tampa",fam:"t75",cor:r[8],
+  liso:[r[3],r[4],r[5]],imp:r[0]==="TPLI0082"?null:T75_IMP,cx:[r[6],r[0]==="TPLI0082"?r[6]:T75_IMP_CX],peso:[r[7],r[0]==="TPLI0082"?r[7]:T75_IMP_PESO],cxPal:20,linha:null});
+
+const S105=["TPLI0104","TPLI0116","TPLI0078","TPLI0118","TPLI0105","TPLI0106","TPLI0119","TPLI0122"];
+const GREEN=COPOS.filter(r=>r[1].includes("Green")).map(r=>r[0]);
+const S75=["TPLI0071","TPLI0072","TPLI0073","TPLI0074","TPLI0075","TPLI0076","TPLI0079","TPLI0080","TPLI0081"];
+const SEG={
+ "Sorvete":["PTLI0131","PTLI0125","PTLI0144","PTLI0143","PTLI0113","PTLI0114","CPLI0124","CPLI0136","CPLI0127","CPLI0135","CPLI0172","CPLI0008","CPLI0157","CPLI0162","CPLI0161","CPLI0123","CPLI0125","CPLI0030","CPLI0128","TPLI0120","TPLI0121","TPLI0082",...S75],
+ "Manteiga":["PTLI0129","PTLI0126","PTLI0134","PTLI0108","PTLI0107",...S105],
+ "Doces":["PTLI0128","PTLI0133","PTLI0132","PTLI0145","PTLI0108",...S105],
+ "Requeijão":["PTLI0128","PTLI0133","PTLI0132",...S105],
+ "Natas":["PTLI0111","PTLI0145",...S105],
+ "Coalhada":["PTLI0111","CPLI0127","CPLI0135","CPLI0172","CPLI0030","CPLI0128",...S105,...S75],
+ "Iogurte":["PTLI0108","CPLI0016","CPLI0012","CPLI0148","CPLI0149","CPLI0153","CPLI0017","CPLI0011","CPLI0154",...S105,...S75],
+ "Água":["CPLI0124","CPLI0007","CPLI0077","CPLI0019","CPLI0099","CPLI0155","CPLI0157","CPLI0162","CPLI0164","CPLI0167","CPLI0163","CPLI0168","CPLI0169","CPLI0123",...S75],
+ "Água de coco":["CPLI0077","CPLI0099","CPLI0155","CPLI0051","CPLI0168","CPLI0169",...S75],
+ "Suco":["CPLI0007","CPLI0077","CPLI0019","CPLI0099","CPLI0155","CPLI0098","CPLI0173","CPLI0015","CPLI0051","CPLI0018","CPLI0174","CPLI0157","CPLI0162","CPLI0161","CPLI0164","CPLI0167","CPLI0163","CPLI0168","CPLI0169","CPLI0170","CPLI0165","CPLI0166",...S75],
+ "Temperos":["CPLI0098","CPLI0173","CPLI0170",...S105,...S75],
+ "Biodegradável":[...GREEN,...S75],
+ "Atacado":["PTLI0109",...S105],
+ "Todos":Object.keys(P)};
+const COR_ORDER=["Transparente","Branco","Vermelho","Verde","Amarelo","Azul","Azul claro","Laranja","Preto","Lilás"];
+const K={pallets:22,ipiP:.15,ipiT:.05,acr:.03};
+const ICMS=["12%","7%","17%"];
+const UFS=[["AC","Acre"],["AL","Alagoas"],["AP","Amapá"],["AM","Amazonas"],["BA","Bahia"],["CE","Ceará"],["DF","Distrito Federal"],["ES","Espírito Santo"],["GO","Goiás"],["MA","Maranhão"],["MT","Mato Grosso"],["MS","Mato Grosso do Sul"],["MG","Minas Gerais"],["PA","Pará"],["PB","Paraíba"],["PR","Paraná"],["PE","Pernambuco"],["PI","Piauí"],["RJ","Rio de Janeiro"],["RN","Rio Grande do Norte"],["RS","Rio Grande do Sul"],["RO","Rondônia"],["RR","Roraima"],["SC","Santa Catarina"],["SP","São Paulo"],["SE","Sergipe"],["TO","Tocantins"]];
+const icmsDaUF=uf=>uf==="SC"?(S.scContrib==="Não"?"17%":"12%"):["PR","RS","SP","RJ","MG"].includes(uf)?"12%":uf?"7%":null;
+
+const $=id=>document.getElementById(id);
+const brl=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const num=(v,d=0)=>v.toLocaleString("pt-BR",{minimumFractionDigits:d,maximumFractionDigits:d});
+const r3=v=>Math.round(v*1000)/1000;
+const today=()=>new Date().toISOString().slice(0,10);
+const EXAMPLE=[{seg:"Sorvete",code:"PTLI0131",imp:"Impresso",cx:260},{seg:"Sorvete",code:"TPLI0120",imp:"Liso",cx:252}];
+let S={uf:"",scContrib:"Sim",cliente:"",data:today(),icms:"12%",pagTxt:"",ajuste:"",ajTipo:"Desconto",dcopo:0,com:0,ipi:"Sim",cliche:"Cliente",val:7,unit:"Caixas",items:EXAMPLE.map(x=>({...x})),example:true};
+try{const s=JSON.parse(localStorage.getItem("thermovac-orc")||"null"); if(s&&Array.isArray(s.items)) S={...S,...s};}catch(e){}
+S.items=S.items.filter(it=>P[it.code]);
+const save=()=>{try{localStorage.setItem("thermovac-orc",JSON.stringify(S))}catch(e){}};
+let F={seg:"Sorvete",tipo:"Pote",cor:"Transparente",imp:"Liso",code:null,cx:"",unit:S.unit||"Caixas",milIn:"",fromMil:false};
+let editIdx=-1;
+
+const icmsIdx=()=>ICMS.indexOf(S.icms);
+function basePrice(p,imp){const arr=imp==="Impresso"?p.imp:p.liso; return arr?arr[icmsIdx()]:0}
+function canImp(p){return !!p.imp}
+const qcxOf=(p,imp)=>p.cx[imp==="Impresso"?1:0];
+const qcxF=()=>F.code?qcxOf(P[F.code],F.imp):null;
+function minOf(p,imp){
+  if(imp==="Impresso") return 50;
+  if(p.fam==="pote"||p.fam==="t105") return 10;
+  return 0;
+}
+function calc(it){
+  const p=P[it.code], base=basePrice(p,it.imp);
+  const fator=S.ajTipo==="Acréscimo"?1+ajV()/100:1-ajV()/100;
+  const fCopo=(p.fam==="copo"&&it.imp==="Liso")?1-Math.min(Math.max(+S.dcopo||0,0),3)/100:1;
+  const preco=base*fator*fCopo, qcx=qcxOf(p,it.imp), cx=+it.cx||0, mil=cx*qcx, valor=mil*preco;
+  const ipiR=S.ipi==="Sim"?(p.tipo==="Tampa"?K.ipiT:K.ipiP):0, min=minOf(p,it.imp);
+  return {p,preco,qcx,cx,mil,valor,ipiR,ipi:valor*ipiR,un:preco/1000*(1+ipiR),peso:cx*p.peso[it.imp==="Impresso"?1:0],vol:cx*(p.fam==="t105"?.106:.143),
+    pal:cx/p.cxPal,min,okMin:mil>=min,noPrice:!(base>0),noImp:it.imp==="Impresso"&&!canImp(p)};
+}
+function ajV(){return Math.min(Math.max(parseFloat(String(S.ajuste||"0").replace(",","."))||0,0),20)}
+function syncCx(){ if(F.unit!=="Milheiros"&&!F.fromMil) return; const q=qcxF(); const m=parseFloat(String(F.milIn).replace(",","."));
+  F.cx=(q&&m>0)?Math.ceil(m/q-1e-9):""; }
+
+function chips(el,opts,cur,onPick,avail){
+  el.innerHTML="";
+  opts.forEach(o=>{const b=document.createElement("button");b.className="chip";b.type="button";b.textContent=o;
+    b.setAttribute("aria-pressed",o===cur?"true":"false");
+    if(avail&&!avail.includes(o)) b.disabled=true;
+    b.onclick=()=>onPick(o); el.appendChild(b);});
+}
+function setChips(){
+  document.querySelectorAll("[data-set]").forEach(el=>{
+    const k=el.dataset.set, opts={icms:["12%","7%","17%"],pag:["Normal","Antecipado","45 dias"],ipi:["Sim","Não"],cliche:["Cliente","Thermovac"]}[k];
+    chips(el,opts,S[k],v=>{S[k]=v;save();render()});
+  });
+  chips($("ajTipo"),["Desconto","Acréscimo"],S.ajTipo,v=>{S.ajTipo=v;save();render()});
+}
+function fixForm(){
+  if(!F.seg) return;
+  const inSeg=SEG[F.seg].map(c=>P[c]);
+  const tipos=[...new Set(inSeg.map(p=>p.tipo))];
+  if(F.tipo&&!tipos.includes(F.tipo)) F.tipo=null;
+  if(!F.tipo&&tipos.length===1) F.tipo=tipos[0];
+  const cores=[...new Set(inSeg.filter(p=>p.tipo===F.tipo).map(p=>p.cor))];
+  if(F.cor&&!cores.includes(F.cor)) F.cor=null;
+  if(!F.cor&&cores.length===1) F.cor=cores[0];
+}
+function renderForm(){
+  chips($("fSeg"),Object.keys(SEG),F.seg,v=>{F.seg=v;F.code=null;fixForm();renderForm()});
+  const inSeg=F.seg?SEG[F.seg].map(c=>P[c]):[];
+  const tipos=[...new Set(inSeg.map(p=>p.tipo))];
+  chips($("fTipo"),["Pote","Copo","Tampa"],F.tipo,v=>{F.tipo=v;F.code=null;fixForm();renderForm()},F.seg?tipos:[]);
+  const ofTipo=inSeg.filter(p=>p.tipo===F.tipo);
+  const cores=[...new Set(ofTipo.map(p=>p.cor))];
+  const corOpts=COR_ORDER.filter(c=>Object.values(P).some(p=>p.tipo===F.tipo&&p.cor===c));
+  chips($("fCor"),F.tipo?corOpts:["Transparente","Branco"],F.cor,v=>{F.cor=v;F.code=null;renderForm()},F.tipo?cores:[]);
+  chips($("fImp"),["Liso","Impresso"],F.imp,v=>{F.imp=v;renderForm()});
+  const list=ofTipo.filter(p=>p.cor===F.cor);
+  const pe=$("fProd"); pe.innerHTML="";
+  if(!F.seg||!F.tipo||!F.cor){pe.innerHTML='<div class="empty">Escolha segmento, tipo e cor para ver os produtos.</div>'}
+  else if(!list.length){pe.innerHTML='<div class="empty">Não há essa cor para esse segmento.</div>'}
+  else{
+    const ok=p=>!(F.imp==="Impresso"&&!canImp(p))&&basePrice(p,F.imp)>0;
+    if(F.code&&!list.some(p=>p.code===F.code&&ok(p))) F.code=null;
+    const usable=list.filter(ok); if(usable.length===1&&!F.code) F.code=usable[0].code;
+    list.forEach(p=>{const b=document.createElement("button");b.type="button";b.className="prod";b.setAttribute("aria-pressed",p.code===F.code?"true":"false");
+      const why=(F.imp==="Impresso"&&!canImp(p))?"Só existe liso":(basePrice(p,F.imp)>0?"":`Sem preço para ICMS ${S.icms}`);
+      if(why) b.disabled=true;
+      const pr=why?"":`${brl(basePrice(p,F.imp))}<span class="meta"> /mil</span>`;
+      b.innerHTML=`<span style="min-width:0"><span class="code">${p.code}</span><br><span class="name">${p.name}</span>${why?`<span class="why">${why}</span>`:""}</span><span class="price">${pr}</span>`;
+      b.onclick=()=>{F.code=p.code;renderForm()}; pe.appendChild(b);});
+  }
+  syncCx();
+  chips($("fUnit"),["Caixas","Milheiros"],F.unit,v=>{
+    if(v===F.unit) return;
+    if(v==="Milheiros"){const q=qcxF(); F.milIn=(q&&+F.cx>0)?r3(F.cx*q):"";}
+    F.unit=v; F.fromMil=false; S.unit=v; save(); renderForm();});
+  const fx=$("fCx");
+  if(document.activeElement!==fx) fx.value=F.unit==="Caixas"?F.cx:F.milIn;
+  fx.step=F.unit==="Caixas"?"1":"any"; fx.inputMode=F.unit==="Caixas"?"numeric":"decimal";
+  fx.placeholder=F.unit==="Caixas"?"caixas":"milheiros";
+  const noProd=!F.code;
+  $("palPlus").disabled=noProd; $("palMinus").disabled=noProd;
+  const prev=$("fPrev");
+  if(F.code&&+F.cx>0){const c=calc({code:F.code,imp:F.imp,cx:F.cx});
+    const typed=parseFloat(String(F.milIn).replace(",","."));
+    const head=(F.unit==="Milheiros"||F.fromMil)
+      ?`<strong>${num(c.cx)} caixas fechadas = ${num(c.mil,3)} milheiros</strong> · ${num(c.pal,1)} pallets`+(Math.abs(c.mil-typed)>0.0005?`<br>Arredondado para caixa inteira (${num(c.qcx*1000)} unidades por caixa).`:"")
+      :`<strong>${num(c.pal,1)} pallet${c.pal>=2?"s":""}</strong> · ${num(c.mil,3)} milheiros (${num(c.mil*1000)} unidades)`;
+    prev.innerHTML=`${head}<br>${brl(c.preco)}/mil · Valor <strong>${brl(c.valor)}</strong> ${S.ipi==="Sim"?` + IPI ${brl(c.ipi)}`:" (isento de IPI)"} · ${brl(c.un)} por unidade${S.ipi==="Sim"?" com IPI":""}`+(c.okMin?"":`<br><span class="pill warn">Abaixo do mínimo de ${c.min} milheiros</span>`);}
+  else prev.textContent=!F.code?"Escolha o produto.":F.unit==="Caixas"?"Informe a quantidade de caixas.":"Informe a quantidade em milheiros (ex.: 300 = 300 mil unidades).";
+  $("addBtn").disabled=!(F.code&&+F.cx>0);
+  $("addBtn").textContent=editIdx>=0?"Salvar alteração":"Adicionar ao orçamento";
+  $("formTitle").textContent=editIdx>=0?"Editar item":"Adicionar item";
+  $("cancelEdit").hidden=editIdx<0;
+}
+function resetForm(){F={seg:F.seg,tipo:null,cor:null,imp:"Liso",code:null,cx:"",unit:F.unit,milIn:"",fromMil:false};editIdx=-1;fixForm()}
+
+function render(){
+  setChips();
+  ["cliente","data","pagTxt","ajuste","dcopo","com","val"].forEach(k=>{if(document.activeElement!==$(k)) $(k).value=S[k]??""});
+  if(document.activeElement!==$("uf")) $("uf").value=S.uf||"";
+  $("icmsTxt").textContent=S.icms;
+  $("scField").hidden=S.uf!=="SC";
+  chips($("scChips"),["Sim","Não"],S.scContrib,v=>{S.scContrib=v;S.icms=icmsDaUF("SC");save();render()});
+  const auto=icmsDaUF(S.uf);
+  $("ufNote").textContent=!S.uf?"Produto sai de Santa Catarina. Escolha o estado do cliente e o ICMS é definido automaticamente."
+    :auto===S.icms?(S.uf==="SC"?(S.icms==="12%"?"Venda dentro de SC para contribuinte (indústria ou revenda): ICMS 12%.":"Venda dentro de SC para não contribuinte: ICMS 17%. Potes e tampas 105 mm não têm preço em 17% na tabela."):`Saída de SC para ${S.uf}: ICMS ${S.icms}.`)
+    :`ICMS trocado manualmente. Para ${S.uf} saindo de SC o normal seria ${auto}.`;
+  const isento=S.ipi==="Não"; $("isento").checked=isento;
+  $("isentoNote").textContent=isento?"Marcado: o orçamento sai sem IPI.":"Desmarcado: IPI de 15% em potes e copos e 5% em tampas é somado ao total.";
+  document.querySelector(".bar .s").textContent=isento?"Total (isento de IPI)":"Total com IPI";
+  renderForm();
+  $("exTag").hidden=!S.example;
+  const box=$("items"); box.innerHTML="";
+  let T={valor:0,ipi:0,peso:0,vol:0,palP:0,palC:0,palT:0,sP:0,sT:0,lP:0,lT:0,cop:0,t75:0}, alerts=[];
+  if(!S.items.length) box.innerHTML='<div class="empty">Nenhum item ainda. Monte o primeiro no formulário acima.</div>';
+  S.items.forEach((it,i)=>{const c=calc(it);
+    T.valor+=c.valor;T.ipi+=c.ipi;T.peso+=c.peso;T.vol+=c.vol;
+    if(c.p.tipo==="Pote")T.palP+=c.pal;else if(c.p.tipo==="Copo")T.palC+=c.pal;else T.palT+=c.pal;
+    if(c.p.linha){const k=(c.p.linha==="Sorvete"?"s":"l")+(c.p.tipo==="Pote"?"P":"T"); T[k]+=c.mil;}
+    if(c.p.fam==="copo") T.cop+=c.mil; if(c.p.fam==="t75") T.t75+=c.mil;
+    if(c.noPrice) alerts.push(`${c.p.code}: sem preço para ICMS ${S.icms}. Troque o ICMS ou remova o item.`);
+    if(c.noImp) alerts.push(`${c.p.code}: só existe liso.`);
+    if(!c.okMin) alerts.push(`${c.p.code}: ${num(c.mil,1)} milheiros, abaixo do mínimo de ${c.min}.`);
+    const st=c.noPrice||c.noImp?'<span class="pill bad">Sem preço</span>':c.min===0?'<span class="pill ok">Sem mínimo</span>':c.okMin?'<span class="pill ok">Mínimo OK</span>':'<span class="pill warn">Abaixo do mínimo</span>';
+    const d=document.createElement("div"); d.className="item "+c.p.tipo.toLowerCase();
+    d.innerHTML=`<div class="top"><div class="t">${c.p.name}</div><div class="v">${brl(c.valor)}</div></div>
+      <div class="tags"><span class="tag">${c.p.code}</span><span class="tag">${it.seg}</span><span class="tag">${it.imp}</span>${st}</div>
+      <div class="meta">${num(c.cx)} caixas (${num(c.pal,1)} pallets) · ${num(c.mil,3)} milheiros · ${brl(c.preco)}/mil · ${brl(c.un)}/un${S.ipi==="Sim"?" c/ IPI":""}</div>
+      <div class="row"><button class="btn small" data-e="${i}">Editar</button><button class="btn small" data-d="${i}">Remover</button>${c.p.tipo!=="Tampa"?`<button class="btn small" data-t="${i}">+ Tampas para este item</button>`:""}</div>`;
+    box.appendChild(d);});
+  box.querySelectorAll("[data-e]").forEach(b=>b.onclick=()=>{const it=S.items[+b.dataset.e],p=P[it.code];editIdx=+b.dataset.e;
+    F={seg:it.seg,tipo:p.tipo,cor:p.cor,imp:it.imp,code:it.code,cx:it.cx,unit:F.unit,milIn:r3(it.cx*qcxOf(p,it.imp)),fromMil:false};renderForm();$("formCard").scrollIntoView({behavior:"smooth"})});
+  box.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{S.items.splice(+b.dataset.d,1);S.example=false;if(editIdx>=0)resetForm();save();render()});
+  box.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{const it=S.items[+b.dataset.t],c=calc(it);
+    let seg=it.seg; if(seg==="Todos") seg=c.p.fam==="pote"?(c.p.linha==="Sorvete"?"Sorvete":"Manteiga"):"Água";
+    editIdx=-1;F={seg,tipo:"Tampa",cor:null,imp:"Liso",code:null,cx:"",unit:F.unit,milIn:r3(c.mil),fromMil:true};fixForm();renderForm();$("formCard").scrollIntoView({behavior:"smooth"})});
+  const pal=T.palP+T.palC+T.palT, tr=$("truck"); tr.innerHTML="";
+  const total=Math.round(pal*10)/10, eP=Math.ceil(T.palP-0.001), eC=eP+Math.ceil(T.palC-0.001);
+  for(let i=0;i<K.pallets;i++){const el=document.createElement("i");
+    if(total>K.pallets) el.className="x"; else if(i<eP) el.className="p"; else if(i<eC) el.className="c"; else if(i<Math.ceil(total-0.001)) el.className="t"; tr.appendChild(el);}
+  $("truckTxt").textContent=`Potes ${num(T.palP,1)} + copos ${num(T.palC,1)} + tampas ${num(T.palT,1)} = ${num(pal,1)} de ${K.pallets} pallets`+(total>K.pallets?" · passou do caminhão":total===K.pallets?" · caminhão completo":` · faltam ${num(K.pallets-pal,1)}`);
+  if((T.sP>0&&T.sT===0)||(T.lP>0&&T.lT===0)) alerts.push("Há pote sem a tampa 105 mm correspondente.");
+  if(T.sT>0&&T.sP===0) alerts.push("Tampa de sorvete 105 mm sem pote PLUS.");
+  if(T.lT>0&&T.lP===0) alerts.push("Sobretampa 105 mm sem pote correspondente.");
+  if(total>K.pallets) alerts.push(`O pedido passa de ${K.pallets} pallets.`);
+  const tot=T.valor+T.ipi, com=T.valor*(+S.com||0)/100;
+  const rows=S.ipi==="Não"
+    ?[["Subtotal",brl(T.valor)],["IPI","Isento"],["Total",brl(tot),1],["Sua comissão",brl(com)]]
+    :[["Subtotal sem IPI",brl(T.valor)],["IPI",brl(T.ipi)],["Total com IPI",brl(tot),1],["Sua comissão",brl(com)]];
+  if(T.sP||T.sT) rows.push(["Potes sorvete × tampas 105",`${num(T.sP,1)} × ${num(T.sT,1)} mil`]);
+  if(T.lP||T.lT) rows.push(["Potes laticínio × sobretampas 105",`${num(T.lP,1)} × ${num(T.lT,1)} mil`]);
+  if(T.cop||T.t75) rows.push(["Copos × tampas 75/80",`${num(T.cop,1)} × ${num(T.t75,1)} mil`]);
+  rows.push(["Peso bruto",num(T.peso)+" kg"],["Volume",num(T.vol,2)+" m³"]);
+  $("sum").innerHTML=rows.map(r=>`<dt${r[2]?' class="total"':""}>${r[0]}</dt><dd${r[2]?' class="total"':""}>${r[1]}</dd>`).join("");
+  $("alerts").innerHTML=alerts.map(a=>`<div class="alert">${a}</div>`).join("");
+  $("barTot").textContent=brl(tot); $("barPal").textContent=`${num(pal,1)} / ${K.pallets}`;
+  $("msg").value=message(T,tot);
+}
+
+function message(T,tot){
+  const dt=S.data?S.data.split("-").reverse().join("/"):"";
+  let v=""; if(S.data){const d=new Date(S.data+"T12:00:00");d.setDate(d.getDate()+(+S.val||0));v=d.toLocaleDateString("pt-BR")}
+  const L=["*Orçamento Thermovac*",S.cliente?`Cliente: ${S.cliente}`+(S.uf?` (${S.uf})`:""):(S.uf?`Destino: ${S.uf}`:null),dt?`Data: ${dt}`:null,""];
+  let temCopoLiso=false;
+  S.items.forEach(it=>{const c=calc(it); if(c.p.fam==="copo"&&it.imp==="Liso") temCopoLiso=true;
+    L.push(`• ${c.p.code} – ${c.p.name} (${it.imp.toLowerCase()})`);
+    L.push(`  ${num(c.cx)} cx · ${num(c.mil*1000)} un · ${brl(c.preco)}/mil = ${brl(c.valor)}`);
+    L.push(`  ${brl(c.un)} por unidade`+(S.ipi==="Sim"?" com IPI":""));});
+  L.push("","Preços NET, sem PIS/COFINS.",`Subtotal: ${brl(T.valor)}`);
+  if(S.ipi==="Sim") L.push(`IPI: ${brl(T.ipi)}`);
+  L.push(`*Total: ${brl(tot)}*`,"","Condições:",`• ICMS ${S.icms}`+(S.ipi==="Sim"?" · IPI 15% em potes e copos, 5% em tampas":" · cliente isento de IPI"),
+    "• Pagamento: "+(String(S.pagTxt||"").trim()||"a combinar")+(ajV()>0?` (${num(ajV(),1)}% de ${S.ajTipo==="Acréscimo"?"acréscimo":"desconto"} já aplicado)`:""));
+  if(temCopoLiso&&+S.dcopo>0) L.push(`• Copos lisos com ${num(+S.dcopo,1)}% de desconto aplicado`);
+  L.push("• Saída de Santa Catarina · frete FOB (por conta do cliente)",`• Peso bruto aprox. ${num(T.peso)} kg · volume ${num(T.vol,2)} m³`);
+  if(v) L.push(`• Proposta válida até ${v}`);
+  return L.filter(x=>x!==null).join("\n");
+}
+
+// ---------- eventos ----------
+$("fCx").addEventListener("input",e=>{if(F.unit==="Caixas"){F.cx=e.target.value;F.fromMil=false}else F.milIn=e.target.value;renderForm()});
+function palStep(d){const per=F.code?P[F.code].cxPal:20; F.cx=Math.max(0,(+F.cx||0)+d*per); F.fromMil=false;
+  if(F.unit==="Milheiros"){const q=qcxF(); F.milIn=q?r3(F.cx*q):"";} $("fCx").blur(); renderForm()}
+$("palPlus").onclick=()=>palStep(1);
+$("palMinus").onclick=()=>palStep(-1);
+$("addBtn").onclick=()=>{if(!(F.code&&+F.cx>0))return; const it={seg:F.seg,code:F.code,imp:F.imp,cx:+F.cx};
+  if(S.example){S.items=[];S.example=false}
+  if(editIdx>=0) S.items[editIdx]=it; else S.items.push(it);
+  resetForm();save();render()};
+$("cancelEdit").onclick=()=>{resetForm();renderForm()};
+["cliente","data","pagTxt","ajuste","dcopo","com","val"].forEach(k=>$(k).addEventListener("input",e=>{S[k]=e.target.value;save();render()}));
+$("uf").innerHTML='<option value="">Selecione o estado</option>'+UFS.map(([u,n])=>`<option value="${u}">${u} – ${n}</option>`).join("");
+$("uf").addEventListener("change",e=>{S.uf=e.target.value;const i=icmsDaUF(S.uf);if(i)S.icms=i;save();render()});
+$("isento").addEventListener("change",e=>{S.ipi=e.target.checked?"Não":"Sim";save();render()});
+$("copyBtn").onclick=()=>{const t=$("msg").value,n=$("copyNote");
+  const fb=()=>{const ta=$("msg");ta.focus();ta.select();n.textContent="Texto selecionado. Toque em Copiar no seu celular."};
+  try{navigator.clipboard.writeText(t).then(()=>n.textContent="Mensagem copiada.",fb)}catch(e){fb()}};
+function restoreReset(){$("resetRow").innerHTML='<button class="btn danger" id="resetBtn">Limpar orçamento</button>';bindReset()}
+function bindReset(){$("resetBtn").onclick=()=>{$("resetRow").innerHTML='<span class="note">Apagar todos os itens?</span><button class="btn danger" id="resetYes">Sim, limpar</button><button class="btn" id="resetNo">Cancelar</button>';
+  $("resetYes").onclick=()=>{S.items=[];S.cliente="";S.example=false;S.data=today();resetForm();save();restoreReset();render()};
+  $("resetNo").onclick=restoreReset;}}
+restoreReset();
+render();
+})();
+</script>
+
+<script>if("serviceWorker" in navigator){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}</script>
+</body></html>
